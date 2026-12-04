@@ -4891,6 +4891,8 @@ type FeaturePostQuantumVpn struct {
 	HandshakeRetryIntervalS uint32
 	// Rekey interval in seconds
 	RekeyIntervalS uint32
+	// Should PQ re-key be started at `rekey_interval_s` after last WG handshake
+	RekeyAttachedToWgHandshake bool
 	// Post-quantum protocol version
 	Version uint32
 }
@@ -4898,6 +4900,7 @@ type FeaturePostQuantumVpn struct {
 func (r *FeaturePostQuantumVpn) Destroy() {
 		FfiDestroyerUint32{}.Destroy(r.HandshakeRetryIntervalS);
 		FfiDestroyerUint32{}.Destroy(r.RekeyIntervalS);
+		FfiDestroyerBool{}.Destroy(r.RekeyAttachedToWgHandshake);
 		FfiDestroyerUint32{}.Destroy(r.Version);
 }
 
@@ -4913,6 +4916,7 @@ func (c FfiConverterFeaturePostQuantumVpn) Read(reader io.Reader) FeaturePostQua
 	return FeaturePostQuantumVpn {
 			FfiConverterUint32INSTANCE.Read(reader),
 			FfiConverterUint32INSTANCE.Read(reader),
+			FfiConverterBoolINSTANCE.Read(reader),
 			FfiConverterUint32INSTANCE.Read(reader),
 	}
 }
@@ -4924,6 +4928,7 @@ func (c FfiConverterFeaturePostQuantumVpn) Lower(value FeaturePostQuantumVpn) C.
 func (c FfiConverterFeaturePostQuantumVpn) Write(writer io.Writer, value FeaturePostQuantumVpn) {
 		FfiConverterUint32INSTANCE.Write(writer, value.HandshakeRetryIntervalS);
 		FfiConverterUint32INSTANCE.Write(writer, value.RekeyIntervalS);
+		FfiConverterBoolINSTANCE.Write(writer, value.RekeyAttachedToWgHandshake);
 		FfiConverterUint32INSTANCE.Write(writer, value.Version);
 }
 
